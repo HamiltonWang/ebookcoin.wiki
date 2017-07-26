@@ -1,93 +1,129 @@
-install
-Yang Zhou edited this page on 8 Dec 2016 · 4 revisions
- Pages 3
-Home
-install
-安装
-Clone this wiki locally
+# Ebookcoin
 
-	 Clone in Desktop
-Ebookcoin
-
-源码解析与开发指南：《Nodejs开发加密货币》，官方开发交流群：185046161
+源码解析与开发指南：[《Nodejs开发加密货币》][]，官方开发交流群：185046161
 
 Ebookcoin is a decentralized application for eBook-writing and copyright-protection powered by the next-generation Crypto Currency. For more information please refer to our website: http://ebookchain.org/.
 
-System Environment
+## System Environment
 
-Ubuntu 14.04 (LTS) - x86_64
+#### Ubuntu 14.04 (LTS) - x86_64
 
 Install essentials:
-
+```
 $ sudo apt-get update
 $ sudo apt-get install curl build-essential python
+```
+
 Install SQLite3 (version 3.8.2):
-
+```
 $ apt-get install -y sqlite3
-Install Node.js (version 4.6.2) + npm:
+```
 
+Install Node.js (version 4.6.2) + npm:
+```
 $ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.31.0/install.sh | bash
 $ nvm install 4.6.2
-MAC OSX (>=10.9)
+```
+
+#### MAC OSX (>=10.9)
 
 Install Homebrew
-
+```
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+
 Install SQLite3:
-
+```
 brew install sqlite3
-Install Node.js (version 4.6.2) + npm via the macOS installer, download
+```
 
-Installation
+Install Node.js (version 4.6.2) + npm via the macOS installer, [download](https://nodejs.org/download/release/v4.6.2/node-v4.6.2.pkg)
 
+## Installation
 Install grunt-cli (globally):
 
+```
 $ npm install grunt-cli -g
+```
+
 Install bower (globally):
 
+```
 $ npm install bower -g
+```
+
 Clone ebookcoin：
 
+```
 $ git clone https://github.com/Ebookcoin/ebookcoin.git
+```
+
 Install node modules:
 
+```
 $ cd ebookcoin
 $ npm install
-Load git submodules (client and ebookcoin-js)，Error: Permission denied (publickey)?:
+```
 
+Load git submodules ([client](https://github.com/Ebookcoin/client) and [ebookcoin-js](https://github.com/Ebookcoin/ebookcoin-js))，[Error: Permission denied (publickey)?](https://help.github.com/articles/error-permission-denied-publickey/):
+
+```
 $ git submodule init
 $ git submodule update
+```
+
 Build the user-interface:
 
+```
 $ cd public
 $ npm install
 $ bower install
 $ grunt release
-Launch
+```
+
+## Launch
 
 To launch Ebookcoin:
 
+```
 $ node app.js
-NOTE: The port, address and config-path can be overridden by providing the relevant command switch:
+```
 
+**NOTE:** The **port**, **address** and **config-path** can be overridden by providing the relevant command switch:
+
+```
 $ node app.js -p [port] -a [address] -c [config-path]
-Tests
+```
+
+## Tests
 
 Before running any tests, please ensure Ebookcoin is configured to run on a local testnet (this is the default), and not the mainnet.
 
 Install mocha (globally):
 
+```
 $ npm install mocha -g
+```
+
 Run the test suite:
 
+```
 $ npm test
+```
+
 Run individual tests:
 
+```
 $ mocha test/lib/accounts.js
 $ mocha test/lib/transactions.js
-License
+```
 
-The MIT License (MIT)
+## License
 
-Copyright (c) 2016 Ebookcoin
-Copyright (c) 2014-2015 Crypti
+The MIT License (MIT)  
+
+Copyright (c) 2016 Ebookcoin  
+Copyright (c) 2014-2015 Crypti  
+
+
+[《Nodejs开发加密货币》]: http://bitcoin-on-nodejs.ebookchain.org
